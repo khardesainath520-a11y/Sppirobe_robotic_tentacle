@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet">
 
   <style>
@@ -6461,6 +6461,397 @@
       border-color: #0284c7;
     }
 
+
+    /* =========================================================================
+       ARCHITECTURAL SPLIT-SIDEBAR & BENTO DASHBOARD LAYOUT (index7.html)
+       ========================================================================= */
+    :root {
+      --font-display: 'Space Grotesk', 'Inter', sans-serif;
+      --bg-deep: #f4f5f7;
+      --bg-surface: #ffffff;
+      --bg-elevated: #eef0f4;
+      --border-subtle: #dde1e8;
+      --border-medium: #cbd2dd;
+      --border-active: #4f46e5;
+      --accent-indigo: #4f46e5;
+      --accent-emerald: #059669;
+    }
+
+    h1, h2, h3, h4, .section-title, .hero-title, .sidebar-title {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
+
+    /* Left Fixed Sidebar Rail */
+    .lab-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 264px;
+      background: #ffffff;
+      border-right: 1px solid #dde1e8;
+      z-index: 1002;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 16px;
+      overflow-y: auto;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #eef0f4;
+    }
+
+    .sidebar-uni-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid #dde1e8;
+    }
+
+    .sidebar-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+
+    .sidebar-sub {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      color: #4f46e5;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    .sidebar-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: #64748b;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      padding-left: 8px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #475569;
+      border-left: 3px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .sidebar-link:hover {
+      background: #f4f5f7;
+      color: #0f172a;
+    }
+
+    .sidebar-link.active {
+      background: #eef2ff;
+      color: #4338ca;
+      font-weight: 600;
+      border-left-color: #4f46e5;
+    }
+
+    .sb-num {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #94a3b8;
+      width: 18px;
+    }
+
+    .sidebar-link.active .sb-num {
+      color: #4f46e5;
+    }
+
+    .sidebar-spec-card {
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1px solid #dde1e8;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .sb-spec-head {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #4f46e5;
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .sb-spec-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      padding: 3px 0;
+      color: #64748b;
+    }
+
+    .sb-spec-row strong {
+      color: #0f172a;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    /* Shift Header, Main & Footer to Main-Pane on Desktop */
+    @media (min-width: 1024px) {
+      header.site-header {
+        left: 264px;
+        width: calc(100% - 264px);
+        height: 54px;
+      }
+      header.site-header .desktop-nav,
+      header.site-header .brand-logo {
+        display: none;
+      }
+      header.site-header .nav-container {
+        justify-content: space-between;
+      }
+      header.site-header::before {
+        content: "SPIROBE • BIO-INSPIRED CONTINUUM MANIPULATOR DOCUMENTATION";
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #475569;
+        letter-spacing: 0.06em;
+      }
+      main,
+      footer.site-footer,
+      footer {
+        margin-left: 264px;
+      }
+    }
+
+    @media (max-width: 1023px) {
+      .lab-sidebar {
+        display: none;
+      }
+    }
+
+    /* Left-Aligned Editorial Section Headers */
+    .section-header {
+      text-align: left !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      border-left: 4px solid #4f46e5;
+      padding-left: 18px;
+    }
+
+    .section-header .section-desc {
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+
+    .section-eyebrow {
+      color: #4f46e5;
+    }
+
+    /* Asymmetric Split Hero */
+    #hero {
+      padding-top: 96px !important;
+      padding-bottom: 56px !important;
+    }
+
+    .hero-split-top {
+      display: grid;
+      grid-template-columns: 1.2fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 36px;
+      text-align: left;
+    }
+
+    @media (max-width: 900px) {
+      .hero-split-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-split-left .hero-meta {
+      justify-content: flex-start;
+    }
+
+    .hero-split-left .hero-title {
+      font-size: clamp(2.8rem, 5vw, 4.25rem);
+      text-align: left;
+      margin-bottom: 4px;
+    }
+
+    .hero-split-left .hero-subtitle {
+      text-align: left;
+      color: #4f46e5;
+      margin-bottom: 16px;
+    }
+
+    .hero-split-left .hero-desc {
+      margin: 16px 0 0 0 !important;
+      text-align: left;
+    }
+
+    /* Right Hero Telemetry Panel */
+    .hero-telemetry-panel {
+      background: #ffffff;
+      border: 1px solid #cbd2dd;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.06);
+    }
+
+    .ht-panel-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #475569;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+
+    .ht-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #059669;
+    }
+
+    .ht-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .ht-tile {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .ht-val {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .ht-lbl {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .ht-footer-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #eef0f4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #475569;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ht-pass-badge {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* Problem & Solution Distinct Left-Accent Borders */
+    #problem .problem-card {
+      border-left: 4px solid #ef4444;
+    }
+
+    #solution .solution-card {
+      border-left: 4px solid #059669;
+    }
+
+    /* Sticky Left Diagnostic Photo in Troubleshooting */
+    @media (min-width: 960px) {
+      #troubleshooting .trouble-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 28px;
+        align-items: start;
+      }
+      #troubleshooting .trouble-visual-card {
+        position: sticky;
+        top: 74px;
+      }
+    }
+
+    /* Accent overrides: Indigo & Emerald instead of Sky Blue */
+    #scrollProgress {
+      background: linear-gradient(90deg, #4f46e5, #059669);
+    }
+
+    .btn-primary {
+      background: #4f46e5;
+      border-color: #4f46e5;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #4338ca;
+      border-color: #4338ca;
+    }
+
+    .dyn-pill-btn.active,
+    .dyn-obj-btn.active,
+    .dyn-obj-btn:hover,
+    .elec-filter-btn.active,
+    .elec-step-num {
+      background: #4f46e5;
+      border-color: #4f46e5;
+      color: #ffffff;
+    }
+
+    .dynamics-step-card.active {
+      background: #eef2ff;
+      border-color: #4f46e5;
+    }
+
+    .bambu-step-card:hover,
+    .bambu-fab-card:hover,
+    .elec-comp-card:hover,
+    .elec-step-card:hover,
+    .trouble-step-card:hover,
+    .proto-grasp-card:hover,
+    .hero-part-card:hover {
+      border-color: #4f46e5;
+      box-shadow: 0 12px 24px rgba(79, 70, 229, 0.1);
+    }
+
   </style>
   <!-- Three.js & OrbitControls for 3D CAD Assembly Viewer -->
 </head>
@@ -6473,6 +6864,43 @@
   <!-- =========================================================================
        FIXED NAVIGATION BAR
        ========================================================================= -->
+
+  <!-- =========================================================================
+       PERSISTENT LEFT NAVIGATION RAIL (index7.html Split Workstation Layout)
+       ========================================================================= -->
+  <aside class="lab-sidebar" aria-label="Section Index">
+    <div class="sidebar-brand">
+      <img src="assets/images/university/sanjivani_university_logo.jpg" alt="Sanjivani University" class="sidebar-uni-logo">
+      <div>
+        <div class="sidebar-title">SPIROBE</div>
+        <div class="sidebar-sub">MAKERSPACE • RESEARCH</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section-label">DOCUMENTATION INDEX</div>
+    <nav class="sidebar-nav" id="sidebarNav">
+      <a href="#hero" class="sidebar-link active"><span class="sb-num">01</span> Overview &amp; Tests</a>
+      <a href="#about" class="sidebar-link"><span class="sb-num">02</span> About SPIROBE</a>
+      <a href="#problem" class="sidebar-link"><span class="sb-num">03</span> Problem Statement</a>
+      <a href="#solution" class="sidebar-link"><span class="sb-num">04</span> Bio-Inspired Solution</a>
+      <a href="#principle" class="sidebar-link"><span class="sb-num">05</span> Working Principle</a>
+      <a href="#mechanical" class="sidebar-link"><span class="sb-num">06</span> Mechanical System</a>
+      <a href="#bambu-additive" class="sidebar-link"><span class="sb-num">07</span> 3D Printing</a>
+      <a href="#electronics" class="sidebar-link"><span class="sb-num">08</span> Electronics &amp; Wiring</a>
+      <a href="#troubleshooting" class="sidebar-link"><span class="sb-num">09</span> Troubleshooting</a>
+      <a href="#applications" class="sidebar-link"><span class="sb-num">10</span> Applications</a>
+      <a href="#team" class="sidebar-link"><span class="sb-num">11</span> Research Team</a>
+    </nav>
+
+    <div class="sidebar-spec-card">
+      <div class="sb-spec-head">HARDWARE BASELINE</div>
+      <div class="sb-spec-row"><span>Actuators</span><strong>2× 500 RPM DC</strong></div>
+      <div class="sb-spec-row"><span>Driver</span><strong>L298N H-Bridge</strong></div>
+      <div class="sb-spec-row"><span>Controller</span><strong>ESP32 DevKit</strong></div>
+      <div class="sb-spec-row"><span>Spine</span><strong>15 Vertebrae</strong></div>
+    </div>
+  </aside>
+
   <header class="site-header">
     <div class="container nav-container">
       <a href="#hero" class="brand-logo" aria-label="Sanjivani University Makerspace">
@@ -6489,9 +6917,7 @@
         <a href="#mechanical">Mechanical</a>        <a href="#bambu-additive">3D Printing</a>        <a href="#electronics">Electronics</a>
         <a href="#troubleshooting">Troubleshooting</a>
         <a href="#applications">Applications</a>
-        <a href="#team">Team</a>
-        <a href="#new-things-learned">New Learnings</a>
-      </nav>
+        <a href="#team">Team</a>      </nav>
 
       <button class="hamburger-btn" id="mobileMenuToggle" aria-label="Toggle navigation menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -6514,34 +6940,70 @@
     <a href="#mechanical" class="mobile-nav-link">Mechanical Architecture</a>    <a href="#bambu-additive" class="mobile-nav-link">Bambu Lab 3D Printing</a>    <a href="#electronics" class="mobile-nav-link">Electronics & Hardware</a>
     <a href="#troubleshooting" class="mobile-nav-link">Sequential Troubleshooting</a>
     <a href="#applications" class="mobile-nav-link">Potential Applications</a>
-    <a href="#team" class="mobile-nav-link">Development Team</a>
-    <a href="#new-things-learned" class="mobile-nav-link">New Things Learned</a>
-  </div>
+    <a href="#team" class="mobile-nav-link">Development Team</a>  </div>
 
   <main>
     <section id="hero">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="hero-meta">
-            <span>MAKERSPACE</span>
-            <span>•</span>
-            <span>SANJIVANI UNIVERSITY</span>
-            <span>•</span>
-            <span>ROBOTICS RESEARCH</span>
-          </div>
-          <h1 class="hero-title">SPIROBE</h1>
-          <h2 class="hero-subtitle">Bio-Inspired Robotic Tentacle</h2>
-          
-          <div style="display: flex; justify-content: center;">
-            <div class="hero-validation-pill">
-              <span class="proto-live-dot"></span> Physical Prototype Verification • Multi-Geometry Continuum Grasping
+          <div class="hero-split-top">
+            <div class="hero-split-left">
+              <div class="hero-meta">
+                <span>MAKERSPACE</span>
+                <span>•</span>
+                <span>SANJIVANI UNIVERSITY</span>
+                <span>•</span>
+                <span>CONTINUUM ROBOTICS</span>
+              </div>
+              <h1 class="hero-title">SPIROBE</h1>
+              <h2 class="hero-subtitle">Bio-Inspired Robotic Tentacle</h2>
+
+              <div class="hero-validation-pill">
+                <span class="proto-live-dot"></span> Physical Prototype Verified • Multi-Geometry Continuum Grasping
+              </div>
+
+              <p class="hero-desc">
+                An underactuated 15-vertebra biomimetic continuum manipulator inspired by octopus muscular hydrostats.
+                Laboratory bench testing demonstrates passive shape adaptation across planar, spherical, and asymmetrical payloads without sensor feedback.
+              </p>
+
+              <div class="hero-actions" style="justify-content: flex-start; margin-top: 20px; gap: 12px;">
+                <a href="#principle" class="btn btn-primary">Kinematics Simulator</a>
+                <a href="#electronics" class="btn btn-secondary">Hardware &amp; Wiring</a>
+                <a href="#troubleshooting" class="btn btn-secondary" style="border-color: #f59e0b; color: #b45309;">Troubleshooting</a>
+              </div>
+            </div>
+
+            <div class="hero-split-right">
+              <div class="hero-telemetry-panel">
+                <div class="ht-panel-header">
+                  <span class="ht-dot"></span> SYSTEM ARCHITECTURE SUMMARY
+                </div>
+                <div class="ht-grid">
+                  <div class="ht-tile">
+                    <div class="ht-val">15</div>
+                    <div class="ht-lbl">Articulated Vertebrae</div>
+                  </div>
+                  <div class="ht-tile">
+                    <div class="ht-val">500 RPM</div>
+                    <div class="ht-lbl">High-Torque DC Winches</div>
+                  </div>
+                  <div class="ht-tile">
+                    <div class="ht-val">3 Classes</div>
+                    <div class="ht-lbl">Verified Payloads</div>
+                  </div>
+                  <div class="ht-tile">
+                    <div class="ht-val">0 Sensors</div>
+                    <div class="ht-lbl">Passive Compliance</div>
+                  </div>
+                </div>
+                <div class="ht-footer-bar">
+                  <span>Drive: 12V L298N + ESP32 PWM</span>
+                  <span class="ht-pass-badge">PASS • ZERO SLIP</span>
+                </div>
+              </div>
             </div>
           </div>
-
-          <p class="hero-desc" style="max-width: 760px; margin: 0 auto 20px;">
-            An underactuated 15-vertebra biomimetic continuum manipulator inspired by octopus muscular hydrostats.
-            Laboratory bench testing demonstrates passive shape adaptation across planar, spherical, and asymmetrical complex payloads without sensor feedback.
-          </p>
 
           <!-- Empirical Physical Prototype Validation: 3 Multi-Geometry Bench Tests -->
           <div class="proto-grasp-showcase">
@@ -6615,12 +7077,6 @@
                   <div class="proto-card-metric"><span>Payload: 3D Dome</span> <span>360° Wrap • PASS</span></div>
                 </div>
               </div></div>
-          </div>
-
-          <div class="hero-actions" style="justify-content: center; margin-top: 12px; gap: 14px;">
-            <a href="#about" class="btn btn-primary">Explore Project</a>
-            <a href="#principle" class="btn btn-secondary">View Working Principle</a>
-            <a href="#troubleshooting" class="btn btn-secondary" style="border-color: rgba(245, 158, 11, 0.4); color: #f59e0b;">Troubleshooting Analysis</a>
           </div>
         </div>
       </div>
@@ -7172,13 +7628,7 @@
         </div>
       </div>
     </section>
-
-    <!-- =========================================================================
-         SECTION: LASER CUTTING & DESIGN PREPARATION (LASERCAD V8.28)
-         ========================================================================= -->
-
-
-    <!-- =========================================================================
+<!-- =========================================================================
          SECTION: BAMBU LAB A1 MINI 3D PRINTER (FABRICATION WORKFLOW)
          ========================================================================= -->
     <section id="bambu-additive" class="bambu-section">
@@ -8885,400 +9335,7 @@
         </div>
       </div>
     </section>
-  
-<section id="new-things-learned" class="bambu-section">
-      <span id="lasercad-cutting" style="display:block; position:relative; top:-80px; visibility:hidden;"></span>
-      <div class="container" style="max-width: 1400px; padding: 0 20px;">
-        <!-- Section Header -->
-        <div class="section-header" style="text-align: center; margin-bottom: 36px;">
-          <div class="section-eyebrow" style="color: #f59e0b;">Makerspace Skill Acquisition & Practical Fabrication</div>
-          <h2 class="section-title">New Things Learned During Project</h2>
-          <p class="section-desc" style="max-width: 780px; margin: 0 auto;">
-            Engineering documentation of CO₂ laser cutting and engraving workflows: vector design preparation, layer-based operation mapping, material-specific parameter configuration, and machine safety protocols using LaserCAD V8.28.
-          </p>
-        </div>
 
-        <!-- 1. Introduction & 2. Machine Overview Grid -->
-        <div class="bambu-intro-grid">
-          <!-- 1. Introduction to Laser Cutting -->
-          <div class="bambu-card">
-            <h3 class="bambu-card-title">1. Introduction to Laser Cutting</h3>
-            <div class="bambu-about-layout">
-              <div class="bambu-about-text">
-                <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 14px;">
-                  <strong>Laser cutting</strong> is a non-contact thermal manufacturing process that utilizes a focused, high-power coherent laser beam to melt, vaporize, or burn through materials with high dimensional precision. By directing the concentrated optical energy through a CNC-controlled motion system, it enables both clean vector profiling (cutting) and controlled surface vaporization (raster engraving).
-                </p>
-                <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 18px;">
-                  Widely applied in industrial manufacturing, rapid prototyping, and engineering product development, laser cutting produces complex mechanical contours with minimal kerf width and zero mechanical tool wear.
-                </p>
-                <div style="margin-top: auto;">
-                  <div style="font-family: var(--font-mono); font-size: 0.6875rem; color: #94a3b8; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.05em;">Materials Covered in Our Session:</div>
-                  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <span class="proto-tag">Acrylic</span>
-                    <span class="proto-tag">MDF</span>
-                    <span class="proto-tag">Cardboard</span>
-                    <span class="proto-tag">Paper</span>
-                    <span class="proto-tag">Leather</span>
-                    <span class="proto-tag">Thermocol</span>
-                  </div>
-                </div>
-              </div>
-              <div class="bambu-about-media"
-                onclick="openPhotoViewer('assets/images/lasercad/sil_laser_cutting_machine.jpg', 'SIL Laser Cutting Machine — Makerspace Hardware', 'Physical SIL industrial CO₂ laser cutting machine at Sanjivani University Makerspace.')"
-                title="Click to Inspect in High-Res Lightbox">
-                <img src="assets/images/lasercad/sil_laser_cutting_machine.jpg"
-                  alt="SIL Laser Cutting Machine at Sanjivani University Makerspace" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: center center;">
-                <div class="bambu-media-badge">Makerspace Laser Cutter</div>
-                <div class="proto-thumb-overlay">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Zoom
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 2. Laser Cutting Machine Overview -->
-          <div class="bambu-card">
-            <h3 class="bambu-card-title">2. Laser Cutting Machine Overview</h3>
-            <table class="bambu-specs-table">
-              <tbody>
-                <tr>
-                  <td>Laser Source</td>
-                  <td class="bambu-spec-val-highlight">Generates coherent high-power infrared laser beam</td>
-                </tr>
-                <tr>
-                  <td>Cutting Head</td>
-                  <td>Houses focusing optics, focal lens, and assist gas nozzle</td>
-                </tr>
-                <tr>
-                  <td>Working Bed</td>
-                  <td>Supports workpiece (slat / honeycomb structure) with CNC motion</td>
-                </tr>
-                <tr>
-                  <td>Water Chiller</td>
-                  <td class="bambu-spec-val-green">Active water circulation to maintain safe tube operating temp</td>
-                </tr>
-                <tr>
-                  <td>Air Compressor</td>
-                  <td class="bambu-spec-val-green">Provides air assist at nozzle to clear debris & extinguish flame</td>
-                </tr>
-                <tr>
-                  <td>Control System</td>
-                  <td>DSP controller interpreting vector commands & stepper pulses</td>
-                </tr>
-                <tr>
-                  <td>Exhaust / Ventilation</td>
-                  <td>Centrifugal blower exhausting thermal fumes and smoke safely</td>
-                </tr>
-                <tr>
-                  <td>Power Supply Unit</td>
-                  <td>High-voltage DC excitation power powering laser tube discharge</td>
-                </tr>
-              </tbody>
-            </table>
-            <div style="margin-top: 14px; padding: 10px 14px; background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: var(--radius-sm); font-size: 0.75rem; color: #f59e0b; line-height: 1.45;">
-              <strong>Operational Requirement:</strong> Always power on the industrial water chiller and air compressor before operating the laser cutter. The chiller prevents thermal degradation of the laser tube, the compressor prevents lens contamination, and the stabilized power supply ensures consistent beam output.
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Software Used – LaserCAD V8.28 -->
-        <div class="bambu-results-panel" style="margin-bottom: 44px;">
-          <div class="bambu-results-header">
-            <h3 class="bambu-results-title">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-              3. Software Used — LaserCAD V8.28
-            </h3>
-            <span class="bambu-results-disclaimer">Computer-Aided Manufacturing (CAM) • CNC Laser Controller</span>
-          </div>
-          <p style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 18px;">
-            <strong>LaserCAD V8.28</strong> is the dedicated CAM software interface connecting the digital CAD design environment with the physical CNC laser cutting machine. It translates geometric curves, vector sketches, and raster text into G-code toolpaths and laser power commands transmitted via serial communication (COM34).
-          </p>
-          <div class="bambu-metrics-grid" style="grid-template-columns: repeat(3, 1fr); gap: 14px;">
-            <div class="bambu-metric-card" style="text-align: left;">
-              <div style="font-size: 0.875rem; font-weight: 700; color: #38bdf8; margin-bottom: 4px;">1. Design Import & Preparation</div>
-              <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4;">Imports DXF, PLT, AI vector files and bitmaps for precise positioning within the 1200 × 900 mm machine coordinate space.</div>
-            </div>
-            <div class="bambu-metric-card" style="text-align: left;">
-              <div style="font-size: 0.875rem; font-weight: 700; color: #38bdf8; margin-bottom: 4px;">2. Shape & Text Generation</div>
-              <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4;">Onboard vector drawing tools to generate boundary contours (circles, ovals, rectangles) and typographic text elements.</div>
-            </div>
-            <div class="bambu-metric-card" style="text-align: left;">
-              <div style="font-size: 0.875rem; font-weight: 700; color: #38bdf8; margin-bottom: 4px;">3. Dimensioning & Alignment</div>
-              <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4;">Parametric sizing, proportional scaling, centering, and origin point alignment relative to machine datum coordinates.</div>
-            </div>
-            <div class="bambu-metric-card" style="text-align: left;">
-              <div style="font-size: 0.875rem; font-weight: 700; color: #10b981; margin-bottom: 4px;">4. Layer & Colour Management</div>
-              <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4;">Assigns distinct colour layers to segregate operational modes (e.g. Red for vector cut profiling, Black for surface raster engraving).</div>
-            </div>
-            <div class="bambu-metric-card" style="text-align: left;">
-              <div style="font-size: 0.875rem; font-weight: 700; color: #10b981; margin-bottom: 4px;">5. Power & Speed Configuration</div>
-              <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4;">Sets individual travel speed (mm/s), peak laser tube power (%), and processing mode per layer according to the material chart.</div>
-            </div>
-            <div class="bambu-metric-card" style="text-align: left;">
-              <div style="font-size: 0.875rem; font-weight: 700; color: #10b981; margin-bottom: 4px;">6. Machine Transmission</div>
-              <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4;">Compiles cutting sequence and downloads motion code directly to machine memory or starts live job execution over USB/LAN.</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Design Preparation and LaserCAD Workflow (7 Steps) -->
-        <div style="margin-bottom: 24px;">
-          <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; display: flex; align-items: center; gap: 10px;">
-            <span style="color: #38bdf8;">4. Design Preparation & LaserCAD Workflow</span>
-          </h3>
-          <p style="font-size: 0.8125rem; color: var(--text-muted); margin: 0 0 20px 0;">
-            Chronological engineering workflow executed during the practical session to prepare and fabricate the laser-cut name design.
-          </p>
-        </div>
-
-        <div class="bambu-workflow-grid" style="grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 48px;">
-          <!-- Step 1 -->
-          <div class="bambu-step-card"
-            onclick="openPhotoViewer('assets/images/lasercad/lasercad_step1_border.png', 'Step 1: Create the Border Shape', 'Created a circle or rectangle to form the outer border of the name design.')">
-            <div class="bambu-step-thumb">
-              <img src="assets/images/lasercad/lasercad_step1_border.png" alt="Step 1: Create the Border Shape in LaserCAD" loading="lazy">
-              <span class="bambu-step-badge">Step 01</span>
-              <div class="bambu-step-overlay">
-                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Zoom
-              </div>
-            </div>
-            <div class="bambu-step-body">
-              <div class="bambu-step-title">Create the Border Shape</div>
-              <p class="bambu-step-desc">
-                Created a circle or rectangle to form the outer border of the name design.
-              </p>
-            </div>
-          </div>
-
-          <!-- Step 2 -->
-          <div class="bambu-step-card"
-            onclick="openPhotoViewer('assets/images/lasercad/lasercad_step2_text.png', 'Step 2: Add Text', 'Inserted the required name inside the border using the text tool in LaserCAD.')">
-            <div class="bambu-step-thumb">
-              <img src="assets/images/lasercad/lasercad_step2_text.png" alt="Step 2: Add Text inside Border" loading="lazy">
-              <span class="bambu-step-badge">Step 02</span>
-              <div class="bambu-step-overlay">
-                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Zoom
-              </div>
-            </div>
-            <div class="bambu-step-body">
-              <div class="bambu-step-title">Add Text</div>
-              <p class="bambu-step-desc">
-                Inserted the required name inside the border using the text tool in LaserCAD.
-              </p>
-            </div>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="bambu-step-card"
-            onclick="openPhotoViewer('assets/images/lasercad/lasercad_step3_colors.png', 'Step 3: Assign Colours for Operations', 'Assigned different colours to distinguish cutting and engraving operations. Red represents cutting and black represents engraving in our design.')">
-            <div class="bambu-step-thumb">
-              <img src="assets/images/lasercad/lasercad_step3_colors.png" alt="Step 3: Assign Colours for Operations" loading="lazy">
-              <span class="bambu-step-badge">Step 03</span>
-              <div class="bambu-step-overlay">
-                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Zoom
-              </div>
-            </div>
-            <div class="bambu-step-body">
-              <div class="bambu-step-title">Assign Colours for Operations</div>
-              <p class="bambu-step-desc">
-                Assigned different colours to distinguish cutting and engraving operations. Red represents cutting and black represents engraving in our design.
-              </p>
-            </div>
-          </div>
-
-          <!-- Step 4 -->
-          <div class="bambu-step-card"
-            onclick="openPhotoViewer('assets/images/lasercad/lasercad_step4_parameters.png', 'Step 4: Configure Power and Speed', 'Selected suitable laser power and speed parameters according to the material and the provided parameter chart.')">
-            <div class="bambu-step-thumb" style="background: #ffffff; display: flex; align-items: center; justify-content: center;">
-              <img src="assets/images/lasercad/lasercad_step4_parameters.png" alt="Step 4: Configure Power and Speed" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 6px; display: block;">
-              <span class="bambu-step-badge">Step 04</span>
-              <div class="bambu-step-overlay" style="background: rgba(10, 14, 22, 0.9); color: #38bdf8;">
-                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Zoom
-              </div>
-            </div>
-            <div class="bambu-step-body">
-              <div class="bambu-step-title">Configure Power and Speed</div>
-              <p class="bambu-step-desc">
-                Selected suitable laser power and speed parameters according to the material and the provided parameter chart.
-              </p>
-            </div>
-          </div>
-
-          <!-- Step 5 -->
-          <div class="bambu-step-card"
-            onclick="openPhotoViewer('assets/images/lasercad/lasercad_step3_colors.png', 'Step 5: Review Design and Parameters', 'Checked the design layout, dimensions, colours and assigned parameters before sending it for processing.')">
-            <div class="bambu-step-thumb">
-              <img src="assets/images/lasercad/lasercad_step3_colors.png" alt="Step 5: Review Design and Parameters" loading="lazy">
-              <span class="bambu-step-badge">Step 05</span>
-              <div class="bambu-step-overlay">
-                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Zoom
-              </div>
-            </div>
-            <div class="bambu-step-body">
-              <div class="bambu-step-title">Review Design and Parameters</div>
-              <p class="bambu-step-desc">
-                Checked the design layout, dimensions, colours and assigned parameters before sending it for processing.
-              </p>
-            </div>
-          </div>
-
-          <!-- Step 6 -->
-          <div class="bambu-step-card"
-            onclick="openPhotoViewer('assets/images/lasercad/lasercad_acrylic_output.jpg', 'Step 6: Laser Cutting and Engraving', 'The prepared design was processed using the laser cutting machine to produce the final name design.')">
-            <div class="bambu-step-thumb">
-              <img src="assets/images/lasercad/lasercad_acrylic_output.jpg" alt="Step 6: Laser Cutting and Engraving Output" loading="lazy">
-              <span class="bambu-step-badge">Step 06</span>
-              <div class="bambu-step-overlay">
-                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Zoom
-              </div>
-            </div>
-            <div class="bambu-step-body">
-              <div class="bambu-step-title">Laser Cutting and Engraving</div>
-              <p class="bambu-step-desc">
-                The prepared design was processed using the laser cutting machine to produce the final name design.
-              </p>
-            </div>
-          </div>
-        </div>
-
-<!-- 6. Machine Safety and Precautions Grid -->
-        <div class="bambu-results-panel" style="margin-bottom: 44px; border-color: rgba(239, 68, 68, 0.25);">
-          <div class="bambu-results-header">
-            <h3 class="bambu-results-title" style="color: #ef4444;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              6. Machine Safety & Operational Precautions
-            </h3>
-            <span class="bambu-results-disclaimer" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.3);">Makerspace Standard Operating Procedure (SOP)</span>
-          </div>
-
-          <div class="bambu-metrics-grid" style="grid-template-columns: repeat(4, 1fr); gap: 14px;">
-            <div class="bambu-metric-card" style="text-align: left; border-left: 2px solid #ef4444;">
-              <div style="font-size: 0.8125rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">1. Chiller Verification</div>
-              <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.45;">Always confirm cooling water flow and temperature before powering on laser tube.</div>
-            </div>
-            <div class="bambu-metric-card" style="text-align: left; border-left: 2px solid #ef4444;">
-              <div style="font-size: 0.8125rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">2. Exhaust & Air Assist</div>
-              <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.45;">Ensure the extraction blower and air compressor are operating to evacuate toxic fumes and combustion gases.</div>
-            </div>
-            <div class="bambu-metric-card" style="text-align: left; border-left: 2px solid #ef4444;">
-              <div style="font-size: 0.8125rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">3. Clean Work Area</div>
-              <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.45;">Clear combustible debris, cut-off scraps, and dust from the honeycomb bed and crumb tray.</div>
-            </div>
-            <div class="bambu-metric-card" style="text-align: left; border-left: 2px solid #ef4444;">
-              <div style="font-size: 0.8125rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">4. Clear of Moving Gantry</div>
-              <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.45;">Never place hands or tools inside the enclosure while the CNC motion head is active.</div>
-            </div>
-            <div class="bambu-metric-card" style="text-align: left; border-left: 2px solid #ef4444;">
-              <div style="font-size: 0.8125rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">5. Electrical Safety</div>
-              <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.45;">Adhere to high-voltage isolation guidelines and verify earth ground continuity before machine energization.</div>
-            </div>
-            <div class="bambu-metric-card" style="text-align: left; border-left: 2px solid #ef4444;">
-              <div style="font-size: 0.8125rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">6. Never Leave Unattended</div>
-              <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.45;">Maintain continuous visual supervision throughout the active cut to immediately suppress flash fires.</div>
-            </div>
-            <div class="bambu-metric-card" style="text-align: left; border-left: 2px solid #ef4444;">
-              <div style="font-size: 0.8125rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">7. Supervised Operation</div>
-              <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.45;">Operate the equipment strictly under authorized lab technician or makerspace supervisor guidance.</div>
-            </div>
-            <div class="bambu-metric-card" style="text-align: left; border-left: 2px solid #ef4444;">
-              <div style="font-size: 0.8125rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">8. Manufacturer Compliance</div>
-              <div style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.45;">Follow all machine manufacturer emergency shutoff, interlock lid, and maintenance protocols.</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 7. Final Output and Results Showcase -->
-        <div class="bambu-fabrication-block">
-          <div class="bambu-fab-header">
-            <div class="bambu-fab-badge" style="border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1); color: #10b981;">
-              <span class="bambu-pulse-dot"></span>
-              <span>Physical Fabrication • Practical Session Deliverable</span>
-            </div>
-            <h3 class="bambu-fab-title">
-              7. Final Output & Verification Results
-            </h3>
-            <p class="bambu-fab-subtitle">
-              The practical session involved preparing a vector border shape, generating name typography in LaserCAD V8.28, mapping dual operational layers (Black for raster scan engraving and Red for vector cut profiling), configuring laser power and speed, and manufacturing the physical acrylic badge on the laser cutting machine.
-            </p>
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch;">
-            <!-- Output Photo Card -->
-            <div class="bambu-fab-card"
-              onclick="openPhotoViewer('assets/images/lasercad/lasercad_acrylic_output.jpg', 'Final Laser Cut & Engraved Output — OM Acrylic Badge', 'Physical acrylic name badge manufactured during the session, demonstrating frosted raster engraving and smooth polished vector edge cut.')">
-              <div class="bambu-fab-media" style="height: 280px;">
-                <img src="assets/images/lasercad/lasercad_acrylic_output.jpg" alt="Physical Laser Cut Acrylic Badge" loading="lazy">
-                <div class="bambu-fab-media-overlay">
-                  <div class="bambu-fab-tag-top">
-                    <span class="bambu-tag-icon">●</span> Verified Physical Output
-                  </div>
-                  <div class="bambu-fab-zoom-badge">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> View High-Res
-                  </div>
-                </div>
-              </div>
-              <div class="bambu-fab-info">
-                <div class="bambu-fab-card-title-row">
-                  <span class="bambu-fab-card-title">Clear Acrylic Name Badge</span>
-                  <span class="bambu-fab-status-pill green">Pass • Accurate Execution</span>
-                </div>
-                <p class="bambu-fab-card-desc">
-                  Physical laser-cut result fabricated from transparent acrylic. Demonstrates uniform frosted surface vaporization across the "OM" typography (engraved at 300 mm/s, 20% power) and flame-polished edge profile along the elliptical outer border (cut at 100 mm/s, 20% power).
-                </p>
-                <div class="bambu-fab-meta-pills">
-                  <span>Material: Transparent Acrylic</span>
-                  <span>Engrave: Black Layer (300 mm/s, 20%)</span>
-                  <span>Cut: Red Layer (100 mm/s, 20%)</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Parameters & Telemetry Verification Card -->
-            <div class="bambu-fab-card"
-              onclick="openPhotoViewer('assets/images/lasercad/lasercad_step4_parameters.png', 'LaserCAD Layer Parameters Panel', 'Control Panel Layer Options showing Black Engrave (300 mm/s, 20% power) and Red Cut (100 mm/s, 20% power) with COM34 link.')">
-              <div class="bambu-fab-media" style="height: 280px; background: #fff;">
-                <img src="assets/images/lasercad/lasercad_step4_parameters.png" alt="LaserCAD Control Panel Layer Settings" style="object-fit: contain; padding: 12px;" loading="lazy">
-                <div class="bambu-fab-media-overlay">
-                  <div class="bambu-fab-tag-top" style="background: rgba(10, 14, 22, 0.9);">
-                    <span class="bambu-tag-icon pulse-orange">●</span> LaserCAD CAM Telemetry
-                  </div>
-                  <div class="bambu-fab-zoom-badge">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> View High-Res
-                  </div>
-                </div>
-              </div>
-              <div class="bambu-fab-info">
-                <div class="bambu-fab-card-title-row">
-                  <span class="bambu-fab-card-title">CAM Layer Configuration</span>
-                  <span class="bambu-fab-status-pill blue">COM34 • Dual Layer Mapping</span>
-                </div>
-                <p class="bambu-fab-card-desc">
-                  Software confirmation of the dual-layer configuration inside LaserCAD V8.28. The black layer was assigned for surface raster scanning while the red layer governed the boundary cut, verifying accurate parameter execution on the physical laser cutter.
-                </p>
-                <div class="bambu-fab-meta-pills">
-                  <span>Communication: MachName COM34</span>
-                  <span>Black Layer: Mode Engrave (Output Checked)</span>
-                  <span>Red Layer: Mode Cut (Output Checked)</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 8. Conclusion Box -->
-        <div class="bambu-conclusion-box">
-          <div class="bambu-conclusion-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-          </div>
-          <div class="bambu-conclusion-content">
-            <h4>8. Conclusion: Practical Subtractive Prototyping Synthesis</h4>
-            <p>
-              The practical session provided comprehensive hands-on competency in laser cutting fundamentals, computer-aided manufacturing with LaserCAD V8.28, multi-layer vector design preparation, material-specific parameter selection, and essential machine safety protocols. Mastering the interplay between laser power, transit speed, and substrate characteristics enables rapid, reliable production of custom structural plates, enclosures, and precision components for engineering prototypes.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- =========================================================================
@@ -9335,9 +9392,7 @@
             <li><a href="#solution">Our Solution</a></li>
             <li><a href="#principle">Working Principle</a></li>
             <li><a href="#mechanical">Mechanical Architecture</a></li>            <li><a href="#electronics">Electronics & Hardware</a></li>
-            <li><a href="#applications">Potential Applications</a></li>
-            <li><a href="#new-things-learned">New Things Learned (Laser Cutting)</a></li>
-          </ul>
+            <li><a href="#applications">Potential Applications</a></li>          </ul>
         </div>
       </div>
 
@@ -10780,6 +10835,25 @@
       </div>
     </div>
   </div>
+
+  <script>
+    // Sidebar Scroll-Spy for index7.html
+    (function() {
+      const sbLinks = document.querySelectorAll('.sidebar-link');
+      if (!sbLinks.length) return;
+      const sections = Array.from(sbLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY + 140;
+        let current = sections[0];
+        for (const sec of sections) {
+          if (sec.offsetTop <= y) current = sec;
+        }
+        sbLinks.forEach(a => {
+          a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id);
+        });
+      }, { passive: true });
+    })();
+  </script>
 </body>
 
 </html>
